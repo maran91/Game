@@ -1,59 +1,121 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Outpost Zero
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Outpost Zero is a browser-based strategy game prototype focused on establishing beachheads, managing resources, and expanding territory from a single safe zone.
 
-## About Laravel
+The application currently provides player authentication, a resource dashboard, and navigation for army, world map, and expedition areas. Several game systems are still being developed.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Current features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Laravel Breeze authentication and profile management
+- Verified-user game routes
+- Player resource records for gold, land, stone, wood, and iron
+- Dashboard display for resource balances
+- Placeholder pages for:
+  - Army
+  - World map
+  - Expeditions
+- Responsive React interface with dark mode support
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Technology
 
-## Learning Laravel
+- Laravel 13
+- PHP 8.3+
+- React 19
+- Inertia.js 2
+- Vite 8
+- Tailwind CSS
+- SQLite or MySQL
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Requirements
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.3 or newer
+- Composer
+- Node.js and npm
+- One supported database
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Local setup
 
-## Agentic Development
+1. Install PHP and JavaScript dependencies:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+   ```bash
+   composer install
+   npm install
+   ```
+
+2. Create the environment file:
+
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+3. Configure the database. SQLite setup:
+
+   ```bash
+   touch database/database.sqlite
+   ```
+
+   Set these values in `.env`:
+
+   ```dotenv
+   DB_CONNECTION=sqlite
+   DB_DATABASE=/absolute/path/to/game/database/database.sqlite
+   ```
+
+   Alternatively, configure `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` for MySQL.
+
+4. Run migrations and optionally seed the test user:
+
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   ```
+
+   The seeder creates `test@example.com` with the default factory password `password`.
+
+5. Start the Laravel and Vite development servers:
+
+   ```bash
+   composer run dev
+   ```
+
+   The application will normally be available at `http://127.0.0.1:8000`.
+
+To start the servers separately instead:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan serve
+npm run dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Testing
 
-## Contributing
+Run the test suite:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan test
+```
 
-## Code of Conduct
+Run only the player resource controller tests:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan test --filter=PlayerResourceControllerTest
+```
 
-## Security Vulnerabilities
+## Building for production
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+npm run build
+php artisan optimize
+```
+
+Configure `.env` and your web server for the production environment before exposing the application publicly.
+
+## Development status
+
+The army, world map, and expedition areas are currently interface placeholders. Core systems such as gameplay state, army units, map exploration, missions, and resource progression still need implementation.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced under the MIT license.
 # Game
