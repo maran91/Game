@@ -35,4 +35,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function playerResource()
+    {
+        return $this->hasOne(PlayerResource::class);
+    }
 }

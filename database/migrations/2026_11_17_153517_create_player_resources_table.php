@@ -12,12 +12,13 @@ return new class extends Migration {
     {
         Schema::create('player_resources', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->integer('gold')->default(0);
             $table->integer('land')->default(0);
             $table->integer('stone')->default(0);
             $table->integer('wood')->default(0);
             $table->integer('iron')->default(0);
+            $table->integer('population')->default(0);
             $table->timestamps();
         });
     }

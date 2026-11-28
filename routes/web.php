@@ -6,27 +6,33 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
+    if (Auth::check()) {
+        return redirect()->route('dashboard');
+    }
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),
     ]);
 });
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/dashboard', [PlayerResourceController::class, 'index'])->name('dashboard');
+    Route::get(
+        '/dashboard',
+        fn() => Inertia::render('Dashboard')
+    )->name('dashboard');
 
     Route::get(
         '/army',
-        fn () => Inertia::render('Army')
+        fn() => Inertia::render('Army')
     )->name('army');
 
     Route::get(
         '/worldMap',
-        fn () => Inertia::render('WorldMap')
+        fn() => Inertia::render('WorldMap')
     )->name('worldMap');
 
     Route::get(
         '/expeditions',
-        fn () => Inertia::render('Expeditions')
+        fn() => Inertia::render('Expeditions')
     )->name('expeditions');
 });
 
@@ -36,4 +42,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

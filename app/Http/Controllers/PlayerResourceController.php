@@ -8,16 +8,17 @@ use Inertia\Response;
 
 class PlayerResourceController extends Controller
 {
-    public function index(Request $request): Response
-    {
-        return Inertia::render('Dashboard', [
-            'resources' => $request->user()->resources?->only([
-                'gold',
-                'land',
-                'stone',
-                'wood',
-                'iron',
-            ]),
-        ]);
-    }
+    /* public function index(Request $request): Response
+     {
+         return Inertia::render('Dashboard', [
+             'resources' => $request->user()->resources?->only([
+                 'gold',
+                 'stone',
+                 'wood',
+                 'land',
+                 'iron',
+                 'population',
+                     ]),
+         ]);
+     }*/
 }
